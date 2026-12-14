@@ -11,7 +11,7 @@
     <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20iOS%20%7C%20iPadOS%20%7C%20tvOS-4FC3FF?style=flat-square">
     <img alt="Swift" src="https://img.shields.io/badge/Swift-SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white">
     <img alt="RomM" src="https://img.shields.io/badge/RomM-5.5%2B-B44BFF?style=flat-square">
-    <img alt="TestFlight" src="https://img.shields.io/badge/TestFlight-coming%20soon-FF9A4D?style=flat-square&logo=apple&logoColor=white">
+    <a href="https://testflight.apple.com/join/AKds1yu7"><img alt="TestFlight" src="https://img.shields.io/badge/TestFlight-join%20the%20beta-B44BFF?style=flat-square&logo=apple&logoColor=white"></a>
   </p>
 
   <p>
@@ -60,7 +60,7 @@ I built this client (With Claude!) specifically for the Apple TV's at my house, 
 
 | Platform | Get it |
 | --- | --- |
-| Mac, iPhone, iPad, Apple TV | **TestFlight beta:** link coming soon |
+| Mac, iPhone, iPad, Apple TV | **TestFlight beta:** [join the public beta](https://testflight.apple.com/join/AKds1yu7) |
 | Build it yourself | See [Build from source](#build-from-source) |
 
 **Requirements:** a RomM 5.5+ server with emulator streaming set up, with the streaming containers served on the same
