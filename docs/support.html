@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"><title>Support · RomMCast</title></head><body>
+<nav><img src="img/icon.png" alt=""><a class="brand" href="index.html">RomM<b>Cast</b></a><div class="links"><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://github.com/Nick-116/RomMCast">GitHub</a></div></nav><main>
+<h1>Support</h1>
+<p class="muted">Help with RomMCast, the native RomM client for Mac, iPhone, iPad and Apple TV.</p>
+<div class="card">Need help or found a bug? <a href="https://github.com/Nick-116/RomMCast/issues">Open an issue on GitHub</a>. Please include your device, OS version, RomM version and what happened.</div>
+<h2>What you need</h2>
+<ul>
+<li>A <a href="https://github.com/rommapp/romm">RomM</a> 5.5 or later server, with <a href="https://docs.romm.app/latest/using/emulator-streaming/">emulator streaming</a> set up.</li>
+<li>The streaming containers served on the same address as RomM (for example at <code>/streaming</code>).</li>
+<li>macOS 14, iOS/iPadOS 17 or tvOS 17 or later.</li>
+</ul>
+<h2>Signing in</h2>
+<ol>
+<li>Enter your RomM server's full address, such as <code>https://romm.example.com</code>.</li>
+<li>RomMCast shows a short code (and a QR code on Apple TV).</li>
+<li>Open RomM in a browser where you're signed in, and approve the code. The app signs in by itself.</li>
+</ol>
+<h2>Common fixes</h2>
+<ul>
+<li><strong>“Can't reach the server”:</strong> check the address includes <code>https://</code> (or <code>http://</code>), and that the device is on a network that can reach the server. On iPhone, iPad and Apple TV, allow Local Network access in Settings → Privacy if you were asked.</li>
+<li><strong>A game won't start:</strong> all streaming slots on the server may be busy. Close the game on other devices, or wait a minute for an abandoned session to be released.</li>
+<li><strong>Controller does nothing:</strong> on iPhone, iPad and Apple TV, the controller must be one Apple supports (Xbox, PlayStation, Switch Pro, Joy-Con or MFi). If it doesn't work on the Apple TV home screen, it won't work in any app. On the Mac, most USB and Bluetooth gamepads work.</li>
+<li><strong>Wrong buttons on the Mac:</strong> add a mapping line for your pad to <code>~/Library/Application Support/RomMCast/gamecontrollerdb.txt</code>.</li>
+</ul>
+<h2>Pause menu</h2>
+<p>Hold <strong>Start + Select</strong> (or <strong>Home</strong>) on a controller, press <strong>Esc</strong> on the Mac, press <strong>Back</strong> on the Siri Remote, or tap the pause button on iPhone and iPad. Choose <em>Save and Exit</em> to keep your progress.</p>
+</main><footer>RomMCast is an unofficial client for <a href="https://github.com/rommapp/romm">RomM</a> and is not affiliated with or endorsed by the RomM project. Source code under the AGPL-3.0 on <a href="https://github.com/Nick-116/RomMCast">GitHub</a>.</footer></body></html>

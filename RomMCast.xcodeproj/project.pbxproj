@@ -1,0 +1,768 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		059C5DB54C1078AC4E65FE81 /* ControllerDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F0020E84B082A73F826CED /* ControllerDB.swift */; };
+		09E84E1D9B3359B0A555D931 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2678385B7985EF51B90F0B09 /* PlayerView.swift */; };
+		10C76FAA9A8BC1BE57E98D2F /* RomMCastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */; };
+		123D33CD8A64D4EF4D45DF61 /* RomMCastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */; };
+		140D8FA2C12CF717F1326902 /* GamepadInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BEF010803C46ABDC5A1F7B /* GamepadInput.swift */; };
+		157404BB36094AAD80713A4E /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDA87334B6A6961209FB1C3 /* SignInView.swift */; };
+		1607E68CBA49C93776C9B29D /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */; };
+		183477EB4C3ADB4976937A95 /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6172094486B221D11FBA958 /* TokenStore.swift */; };
+		1B0241110CE2CF509914020D /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */; };
+		21207E55967B296FDF18317E /* gamecontrollerdb.txt in Resources */ = {isa = PBXBuildFile; fileRef = BCB47682122FEAC36AE2BFD5 /* gamecontrollerdb.txt */; };
+		242CE302463DC220B7BD8E46 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48F58F5A50A5CE4572D4255 /* Components.swift */; };
+		274B76359DAC4E9E5241423C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0BBB89F85A14E17057BD55 /* AppModel.swift */; };
+		2AFCD84207CEE5BB9C55D7B6 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2678385B7985EF51B90F0B09 /* PlayerView.swift */; };
+		2FA3D10946E9DDD7E2CB75C1 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48F58F5A50A5CE4572D4255 /* Components.swift */; };
+		2FEDBB56CE8394F307151107 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238CA434B847FC19FF5F6709 /* Platform.swift */; };
+		303DA46DBFE6394C3473B559 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04D4D6C6B17A7C765A53606 /* AudioPlayer.swift */; };
+		3083F84A8FF6685001700E5C /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6172094486B221D11FBA958 /* TokenStore.swift */; };
+		33D8410DF7706ECC78BF1CA2 /* ControllerDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F0020E84B082A73F826CED /* ControllerDB.swift */; };
+		36CFFDD214865C1B04EC6B27 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A63E815D8BC2627F08AE839 /* Theme.swift */; };
+		38842317409C477188878952 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A63E815D8BC2627F08AE839 /* Theme.swift */; };
+		398BCF48A908BF7B4E341D19 /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92759CF2A1E1B891F58529B6 /* AppIcon.xcassets */; };
+		3CC42E3DDBE0D59E39F8B494 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04D4D6C6B17A7C765A53606 /* AudioPlayer.swift */; };
+		3D6CB38B614BB21488575784 /* GamepadInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BEF010803C46ABDC5A1F7B /* GamepadInput.swift */; };
+		3E4D5EB25B4422CDC7735D06 /* GamepadInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BEF010803C46ABDC5A1F7B /* GamepadInput.swift */; };
+		3FE05344D6C1B1C82A89D4F4 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0BBB89F85A14E17057BD55 /* AppModel.swift */; };
+		44999A9F43C8E29410EBBA2B /* SwiftDraw in Frameworks */ = {isa = PBXBuildFile; productRef = 79F7C75D6D622FDB8C537556 /* SwiftDraw */; };
+		4607A75051607C30F5DECC8D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDEE858380481B0E93DD62AA /* Assets.xcassets */; };
+		4C18D5E92007F1E4FD299DC5 /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3E68D154AF8D6D8B8FFE58CA /* AppIcon.xcassets */; };
+		4D8614DA3D334DF1373ADC6F /* PlayerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */; };
+		4DE91A1B74CCAE2C8AA2E3A2 /* Flags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B0FE6CF1264C9AACFEEA96 /* Flags.swift */; };
+		4ED15D05E0F4B76A16A6FD80 /* RommClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6961729C0D6BB27E93387B8B /* RommClient.swift */; };
+		51DA8823F8744A1D60DB51FE /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238CA434B847FC19FF5F6709 /* Platform.swift */; };
+		5CFB624009B012FD98F8662A /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2678385B7985EF51B90F0B09 /* PlayerView.swift */; };
+		60C982EB775DEC2A316FB242 /* VideoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */; };
+		6201FE694DD3D45CAE4A37F4 /* GameDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15B79402C9218640D270E4F /* GameDetailView.swift */; };
+		64527B1D7FF75FE000FBC3F7 /* GameDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15B79402C9218640D270E4F /* GameDetailView.swift */; };
+		67A41CF1D8770BE031ED2D54 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238CA434B847FC19FF5F6709 /* Platform.swift */; };
+		699AC37E60D0AF4FEC5473AF /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0BBB89F85A14E17057BD55 /* AppModel.swift */; };
+		6A2682B09857EC58A77E6A72 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41816A5EE319A833E2D27064 /* LibraryView.swift */; };
+		76F29262AC420F540E2F73CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDEE858380481B0E93DD62AA /* Assets.xcassets */; };
+		775E7BD1876ABC05E94D562F /* Migration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFDA3489E50A4890B19064C /* Migration.swift */; };
+		797658D92569522F4A696ED3 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A63E815D8BC2627F08AE839 /* Theme.swift */; };
+		7D1B830177B8413B7C7D0412 /* RommClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6961729C0D6BB27E93387B8B /* RommClient.swift */; };
+		81411AF9C5A1748BE60F84D3 /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6172094486B221D11FBA958 /* TokenStore.swift */; };
+		8C0EE4129A4D5DC4D55BDC22 /* RommClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6961729C0D6BB27E93387B8B /* RommClient.swift */; };
+		8F4DE9209FE5D0C769367CC9 /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 135A21652B7B2F81CE78A817 /* AppIcon.xcassets */; };
+		9BA2BCB39D2CF7740A513B85 /* ControllerDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F0020E84B082A73F826CED /* ControllerDB.swift */; };
+		9C53CCC34D2817A533B7EBE1 /* gamecontrollerdb.txt in Resources */ = {isa = PBXBuildFile; fileRef = BCB47682122FEAC36AE2BFD5 /* gamecontrollerdb.txt */; };
+		9F0B7EC19FDA2407CA9442B0 /* SelkiesConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */; };
+		A6BCF6FA7E3112B9880ED8C1 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDA87334B6A6961209FB1C3 /* SignInView.swift */; };
+		A71E49C2EB49522B30C3498F /* SelkiesConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */; };
+		B1B1A37487FB5313338720DD /* GameDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15B79402C9218640D270E4F /* GameDetailView.swift */; };
+		B564D388716F4B5AE9F780A0 /* Migration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFDA3489E50A4890B19064C /* Migration.swift */; };
+		BCF732D4CE91686956E65025 /* SelkiesConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */; };
+		BE95E232361D54B439058189 /* Flags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B0FE6CF1264C9AACFEEA96 /* Flags.swift */; };
+		C2A33362C224A0797CA957E4 /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */; };
+		C3EB4E779E90C5C3C9BBF854 /* gamecontrollerdb.txt in Resources */ = {isa = PBXBuildFile; fileRef = BCB47682122FEAC36AE2BFD5 /* gamecontrollerdb.txt */; };
+		CBA5B9EEB634088140FBF2F1 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48F58F5A50A5CE4572D4255 /* Components.swift */; };
+		CE258D9E92B9EAD36EE5FAE5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDEE858380481B0E93DD62AA /* Assets.xcassets */; };
+		CF00614FEDEE36E0AF08AAB1 /* PlayerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */; };
+		D5C2F43A42A385EF110E7B06 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41816A5EE319A833E2D27064 /* LibraryView.swift */; };
+		D664BA0007565AA20CAF3353 /* Flags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B0FE6CF1264C9AACFEEA96 /* Flags.swift */; };
+		D7C3C1F77E68A4B09303DCA3 /* SwiftDraw in Frameworks */ = {isa = PBXBuildFile; productRef = 6B0FC1FE07E8DCEBEE02AA22 /* SwiftDraw */; };
+		DAB1193267D78A3A258D45FC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41816A5EE319A833E2D27064 /* LibraryView.swift */; };
+		E96F8E819151A7088AEF333E /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04D4D6C6B17A7C765A53606 /* AudioPlayer.swift */; };
+		EBED86A296D9BD28CE81B073 /* RomMCastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */; };
+		ED3697203B14BDDDE4B3CE46 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDA87334B6A6961209FB1C3 /* SignInView.swift */; };
+		EDC2595154F2AA35290F699F /* Migration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFDA3489E50A4890B19064C /* Migration.swift */; };
+		F56F8FE130364ADD51EF0A4B /* VideoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */; };
+		F765D74D828BAFB5F26D7BD1 /* PlayerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */; };
+		FCB9E04B6929A07823EDA180 /* VideoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
+		135A21652B7B2F81CE78A817 /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = "<group>"; };
+		19B0FE6CF1264C9AACFEEA96 /* Flags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flags.swift; sourceTree = "<group>"; };
+		1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RomMCastApp.swift; sourceTree = "<group>"; };
+		1EDA87334B6A6961209FB1C3 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		238CA434B847FC19FF5F6709 /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelkiesConnection.swift; sourceTree = "<group>"; };
+		2678385B7985EF51B90F0B09 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		287C317A1604D0018B6F455A /* RomMCast.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RomMCast.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D0BBB89F85A14E17057BD55 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		307CA6FB549A1D36896D1570 /* RomMCast-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "RomMCast-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E68D154AF8D6D8B8FFE58CA /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = "<group>"; };
+		40CF6490EE1062E15677FDD0 /* RomMCast-tvOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "RomMCast-tvOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		41816A5EE319A833E2D27064 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		4DFDA3489E50A4890B19064C /* Migration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Migration.swift; sourceTree = "<group>"; };
+		4F941FA14DE38E95A944F6C7 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		67BEF010803C46ABDC5A1F7B /* GamepadInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamepadInput.swift; sourceTree = "<group>"; };
+		6961729C0D6BB27E93387B8B /* RommClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RommClient.swift; sourceTree = "<group>"; };
+		8A63E815D8BC2627F08AE839 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		92759CF2A1E1B891F58529B6 /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = "<group>"; };
+		B48F58F5A50A5CE4572D4255 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		B6172094486B221D11FBA958 /* TokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStore.swift; sourceTree = "<group>"; };
+		BCB47682122FEAC36AE2BFD5 /* gamecontrollerdb.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = gamecontrollerdb.txt; sourceTree = "<group>"; };
+		CDEE858380481B0E93DD62AA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D15B79402C9218640D270E4F /* GameDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDetailView.swift; sourceTree = "<group>"; };
+		E04D4D6C6B17A7C765A53606 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRenderer.swift; sourceTree = "<group>"; };
+		F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerSession.swift; sourceTree = "<group>"; };
+		F9F0020E84B082A73F826CED /* ControllerDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerDB.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3BBB8D0F3899426D749F0A6F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7C3C1F77E68A4B09303DCA3 /* SwiftDraw in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB889A7C0DA752CCA3837DE8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44999A9F43C8E29410EBBA2B /* SwiftDraw in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05908AFA44DC7C2FC6F42AB4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				307CA6FB549A1D36896D1570 /* RomMCast-iOS.app */,
+				40CF6490EE1062E15677FDD0 /* RomMCast-tvOS.app */,
+				287C317A1604D0018B6F455A /* RomMCast.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		14CF4D536FD8021EF3BC6C33 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				3E68D154AF8D6D8B8FFE58CA /* AppIcon.xcassets */,
+			);
+			name = macOS;
+			path = Platforms/macOS;
+			sourceTree = "<group>";
+		};
+		216704A2437A37CCF6C18F6F /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				FFC9BB00F810A35D23A5496B /* App */,
+				47A0CBA2EA9C25DC3BF7083F /* Core */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		36EE956FD6EACD1C8C03E53C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CDEE858380481B0E93DD62AA /* Assets.xcassets */,
+				BCB47682122FEAC36AE2BFD5 /* gamecontrollerdb.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		47A0CBA2EA9C25DC3BF7083F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E04D4D6C6B17A7C765A53606 /* AudioPlayer.swift */,
+				F9F0020E84B082A73F826CED /* ControllerDB.swift */,
+				67BEF010803C46ABDC5A1F7B /* GamepadInput.swift */,
+				4DFDA3489E50A4890B19064C /* Migration.swift */,
+				F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */,
+				6961729C0D6BB27E93387B8B /* RommClient.swift */,
+				251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */,
+				B6172094486B221D11FBA958 /* TokenStore.swift */,
+				E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		4DFE8EB198EE2BA3407B0C24 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4F941FA14DE38E95A944F6C7 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		50CD8FDDB5EE07FB971FE4C5 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				92759CF2A1E1B891F58529B6 /* AppIcon.xcassets */,
+			);
+			name = iOS;
+			path = Platforms/iOS;
+			sourceTree = "<group>";
+		};
+		8333E18E5F851941956CE271 /* tvOS */ = {
+			isa = PBXGroup;
+			children = (
+				135A21652B7B2F81CE78A817 /* AppIcon.xcassets */,
+			);
+			name = tvOS;
+			path = Platforms/tvOS;
+			sourceTree = "<group>";
+		};
+		F8EC2DC80105163EEFE1B1A9 = {
+			isa = PBXGroup;
+			children = (
+				4DFE8EB198EE2BA3407B0C24 /* Config */,
+				50CD8FDDB5EE07FB971FE4C5 /* iOS */,
+				14CF4D536FD8021EF3BC6C33 /* macOS */,
+				36EE956FD6EACD1C8C03E53C /* Resources */,
+				216704A2437A37CCF6C18F6F /* Sources */,
+				8333E18E5F851941956CE271 /* tvOS */,
+				05908AFA44DC7C2FC6F42AB4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FFC9BB00F810A35D23A5496B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2D0BBB89F85A14E17057BD55 /* AppModel.swift */,
+				B48F58F5A50A5CE4572D4255 /* Components.swift */,
+				19B0FE6CF1264C9AACFEEA96 /* Flags.swift */,
+				D15B79402C9218640D270E4F /* GameDetailView.swift */,
+				41816A5EE319A833E2D27064 /* LibraryView.swift */,
+				238CA434B847FC19FF5F6709 /* Platform.swift */,
+				2678385B7985EF51B90F0B09 /* PlayerView.swift */,
+				06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */,
+				1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */,
+				1EDA87334B6A6961209FB1C3 /* SignInView.swift */,
+				8A63E815D8BC2627F08AE839 /* Theme.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		57756871AD96DC5CA9535B34 /* RomMCast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 53923ECDFF9BBAFD77277ED2 /* Build configuration list for PBXNativeTarget "RomMCast" */;
+			buildPhases = (
+				1FBBDC149CD8D98A79C24757 /* Sources */,
+				A243F62F36839C14E6EFAE51 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RomMCast;
+			packageProductDependencies = (
+			);
+			productName = RomMCast;
+			productReference = 287C317A1604D0018B6F455A /* RomMCast.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D5F5ECA2B4E1646FB1A649C6 /* RomMCast-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB5223581245B6218E8040C8 /* Build configuration list for PBXNativeTarget "RomMCast-iOS" */;
+			buildPhases = (
+				DFCB9237809B1AC3A80B55C3 /* Sources */,
+				AA9B873F85EF6AC874391A19 /* Resources */,
+				CB889A7C0DA752CCA3837DE8 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "RomMCast-iOS";
+			packageProductDependencies = (
+				79F7C75D6D622FDB8C537556 /* SwiftDraw */,
+			);
+			productName = "RomMCast-iOS";
+			productReference = 307CA6FB549A1D36896D1570 /* RomMCast-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DD1963FB58429607455CD272 /* RomMCast-tvOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 58EEF3127CA4A948738DC029 /* Build configuration list for PBXNativeTarget "RomMCast-tvOS" */;
+			buildPhases = (
+				504C64708457E20D82F75058 /* Sources */,
+				3B5D2DB277F6D550141E9571 /* Resources */,
+				3BBB8D0F3899426D749F0A6F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "RomMCast-tvOS";
+			packageProductDependencies = (
+				6B0FC1FE07E8DCEBEE02AA22 /* SwiftDraw */,
+			);
+			productName = "RomMCast-tvOS";
+			productReference = 40CF6490EE1062E15677FDD0 /* RomMCast-tvOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8C9D25B476939FC70FA4E4A2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					57756871AD96DC5CA9535B34 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					D5F5ECA2B4E1646FB1A649C6 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					DD1963FB58429607455CD272 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 6CBDAE6549A9C97008DDF373 /* Build configuration list for PBXProject "RomMCast" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F8EC2DC80105163EEFE1B1A9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6B24A7E542DA3D8452DE91A4 /* XCRemoteSwiftPackageReference "SwiftDraw" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 05908AFA44DC7C2FC6F42AB4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				57756871AD96DC5CA9535B34 /* RomMCast */,
+				D5F5ECA2B4E1646FB1A649C6 /* RomMCast-iOS */,
+				DD1963FB58429607455CD272 /* RomMCast-tvOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3B5D2DB277F6D550141E9571 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F4DE9209FE5D0C769367CC9 /* AppIcon.xcassets in Resources */,
+				CE258D9E92B9EAD36EE5FAE5 /* Assets.xcassets in Resources */,
+				21207E55967B296FDF18317E /* gamecontrollerdb.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A243F62F36839C14E6EFAE51 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C18D5E92007F1E4FD299DC5 /* AppIcon.xcassets in Resources */,
+				4607A75051607C30F5DECC8D /* Assets.xcassets in Resources */,
+				C3EB4E779E90C5C3C9BBF854 /* gamecontrollerdb.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA9B873F85EF6AC874391A19 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				398BCF48A908BF7B4E341D19 /* AppIcon.xcassets in Resources */,
+				76F29262AC420F540E2F73CF /* Assets.xcassets in Resources */,
+				9C53CCC34D2817A533B7EBE1 /* gamecontrollerdb.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1FBBDC149CD8D98A79C24757 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FE05344D6C1B1C82A89D4F4 /* AppModel.swift in Sources */,
+				E96F8E819151A7088AEF333E /* AudioPlayer.swift in Sources */,
+				2FA3D10946E9DDD7E2CB75C1 /* Components.swift in Sources */,
+				9BA2BCB39D2CF7740A513B85 /* ControllerDB.swift in Sources */,
+				4DE91A1B74CCAE2C8AA2E3A2 /* Flags.swift in Sources */,
+				B1B1A37487FB5313338720DD /* GameDetailView.swift in Sources */,
+				3E4D5EB25B4422CDC7735D06 /* GamepadInput.swift in Sources */,
+				D5C2F43A42A385EF110E7B06 /* LibraryView.swift in Sources */,
+				B564D388716F4B5AE9F780A0 /* Migration.swift in Sources */,
+				51DA8823F8744A1D60DB51FE /* Platform.swift in Sources */,
+				F765D74D828BAFB5F26D7BD1 /* PlayerSession.swift in Sources */,
+				5CFB624009B012FD98F8662A /* PlayerView.swift in Sources */,
+				C2A33362C224A0797CA957E4 /* RemoteImage.swift in Sources */,
+				EBED86A296D9BD28CE81B073 /* RomMCastApp.swift in Sources */,
+				8C0EE4129A4D5DC4D55BDC22 /* RommClient.swift in Sources */,
+				A71E49C2EB49522B30C3498F /* SelkiesConnection.swift in Sources */,
+				A6BCF6FA7E3112B9880ED8C1 /* SignInView.swift in Sources */,
+				36CFFDD214865C1B04EC6B27 /* Theme.swift in Sources */,
+				3083F84A8FF6685001700E5C /* TokenStore.swift in Sources */,
+				FCB9E04B6929A07823EDA180 /* VideoRenderer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		504C64708457E20D82F75058 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				274B76359DAC4E9E5241423C /* AppModel.swift in Sources */,
+				3CC42E3DDBE0D59E39F8B494 /* AudioPlayer.swift in Sources */,
+				242CE302463DC220B7BD8E46 /* Components.swift in Sources */,
+				059C5DB54C1078AC4E65FE81 /* ControllerDB.swift in Sources */,
+				D664BA0007565AA20CAF3353 /* Flags.swift in Sources */,
+				64527B1D7FF75FE000FBC3F7 /* GameDetailView.swift in Sources */,
+				3D6CB38B614BB21488575784 /* GamepadInput.swift in Sources */,
+				6A2682B09857EC58A77E6A72 /* LibraryView.swift in Sources */,
+				775E7BD1876ABC05E94D562F /* Migration.swift in Sources */,
+				67A41CF1D8770BE031ED2D54 /* Platform.swift in Sources */,
+				CF00614FEDEE36E0AF08AAB1 /* PlayerSession.swift in Sources */,
+				2AFCD84207CEE5BB9C55D7B6 /* PlayerView.swift in Sources */,
+				1607E68CBA49C93776C9B29D /* RemoteImage.swift in Sources */,
+				10C76FAA9A8BC1BE57E98D2F /* RomMCastApp.swift in Sources */,
+				4ED15D05E0F4B76A16A6FD80 /* RommClient.swift in Sources */,
+				BCF732D4CE91686956E65025 /* SelkiesConnection.swift in Sources */,
+				ED3697203B14BDDDE4B3CE46 /* SignInView.swift in Sources */,
+				38842317409C477188878952 /* Theme.swift in Sources */,
+				183477EB4C3ADB4976937A95 /* TokenStore.swift in Sources */,
+				F56F8FE130364ADD51EF0A4B /* VideoRenderer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFCB9237809B1AC3A80B55C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				699AC37E60D0AF4FEC5473AF /* AppModel.swift in Sources */,
+				303DA46DBFE6394C3473B559 /* AudioPlayer.swift in Sources */,
+				CBA5B9EEB634088140FBF2F1 /* Components.swift in Sources */,
+				33D8410DF7706ECC78BF1CA2 /* ControllerDB.swift in Sources */,
+				BE95E232361D54B439058189 /* Flags.swift in Sources */,
+				6201FE694DD3D45CAE4A37F4 /* GameDetailView.swift in Sources */,
+				140D8FA2C12CF717F1326902 /* GamepadInput.swift in Sources */,
+				DAB1193267D78A3A258D45FC /* LibraryView.swift in Sources */,
+				EDC2595154F2AA35290F699F /* Migration.swift in Sources */,
+				2FEDBB56CE8394F307151107 /* Platform.swift in Sources */,
+				4D8614DA3D334DF1373ADC6F /* PlayerSession.swift in Sources */,
+				09E84E1D9B3359B0A555D931 /* PlayerView.swift in Sources */,
+				1B0241110CE2CF509914020D /* RemoteImage.swift in Sources */,
+				123D33CD8A64D4EF4D45DF61 /* RomMCastApp.swift in Sources */,
+				7D1B830177B8413B7C7D0412 /* RommClient.swift in Sources */,
+				9F0B7EC19FDA2407CA9442B0 /* SelkiesConnection.swift in Sources */,
+				157404BB36094AAD80713A4E /* SignInView.swift in Sources */,
+				797658D92569522F4A696ED3 /* Theme.swift in Sources */,
+				81411AF9C5A1748BE60F84D3 /* TokenStore.swift in Sources */,
+				60C982EB775DEC2A316FB242 /* VideoRenderer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0BBE9C624D1BE1A4CF23C9D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.werhle.RomCast;
+				PRODUCT_NAME = RomMCast;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		84A57811ECC7161A21AE5128 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4F941FA14DE38E95A944F6C7 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				INFOPLIST_FILE = Platforms/tvOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		87784297B923E27C92933E17 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4F941FA14DE38E95A944F6C7 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				INFOPLIST_FILE = Platforms/tvOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		9A10BA650C036F0C20C36FE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4F941FA14DE38E95A944F6C7 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Platforms/macOS/RomMCast.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Platforms/macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9CCF3A4E097D53E24AF0C437 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4F941FA14DE38E95A944F6C7 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Platforms/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A525D6C18CA0B1E6A8A77B98 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.werhle.RomCast;
+				PRODUCT_NAME = RomMCast;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		D6C6AA5371D976D1656C3C91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4F941FA14DE38E95A944F6C7 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Platforms/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EEB4EE05A3A8087C0F41E8F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4F941FA14DE38E95A944F6C7 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Platforms/macOS/RomMCast.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Platforms/macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		53923ECDFF9BBAFD77277ED2 /* Build configuration list for PBXNativeTarget "RomMCast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEB4EE05A3A8087C0F41E8F4 /* Debug */,
+				9A10BA650C036F0C20C36FE8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		58EEF3127CA4A948738DC029 /* Build configuration list for PBXNativeTarget "RomMCast-tvOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87784297B923E27C92933E17 /* Debug */,
+				84A57811ECC7161A21AE5128 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6CBDAE6549A9C97008DDF373 /* Build configuration list for PBXProject "RomMCast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A525D6C18CA0B1E6A8A77B98 /* Debug */,
+				0BBE9C624D1BE1A4CF23C9D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AB5223581245B6218E8040C8 /* Build configuration list for PBXNativeTarget "RomMCast-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6C6AA5371D976D1656C3C91 /* Debug */,
+				9CCF3A4E097D53E24AF0C437 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6B24A7E542DA3D8452DE91A4 /* XCRemoteSwiftPackageReference "SwiftDraw" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swhitty/SwiftDraw";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.31.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6B0FC1FE07E8DCEBEE02AA22 /* SwiftDraw */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6B24A7E542DA3D8452DE91A4 /* XCRemoteSwiftPackageReference "SwiftDraw" */;
+			productName = SwiftDraw;
+		};
+		79F7C75D6D622FDB8C537556 /* SwiftDraw */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6B24A7E542DA3D8452DE91A4 /* XCRemoteSwiftPackageReference "SwiftDraw" */;
+			productName = SwiftDraw;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8C9D25B476939FC70FA4E4A2 /* Project object */;
+}

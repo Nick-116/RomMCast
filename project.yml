@@ -1,0 +1,123 @@
+name: RomMCast
+options:
+  bundleIdPrefix: com.werhle
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+    tvOS: "17.0"
+packages:
+  SwiftDraw:
+    url: https://github.com/swhitty/SwiftDraw
+    from: "0.31.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "2"
+    PRODUCT_NAME: RomMCast
+    PRODUCT_BUNDLE_IDENTIFIER: com.werhle.RomCast
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.games
+
+# Shared Info.plist keys, repeated per target below (XcodeGen has no plist inheritance).
+targets:
+  RomMCast:
+    type: application
+    platform: macOS
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    settings:
+      base:
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: Platforms/macOS/RomMCast.entitlements
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+      - path: Platforms/macOS/AppIcon.xcassets
+    info:
+      path: Platforms/macOS/Info.plist
+      properties: &common
+        CFBundleDisplayName: RomMCast
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.games
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers:
+          - ProfileName: ExtendedGamepad
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          # RomM is self-hosted, often at a LAN address over plain HTTP.
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+    entitlements:
+      path: Platforms/macOS/RomMCast.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.device.usb: true
+        com.apple.security.device.bluetooth: true
+
+  RomMCast-iOS:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+      - path: Platforms/iOS/AppIcon.xcassets
+    dependencies:
+      - package: SwiftDraw
+    info:
+      path: Platforms/iOS/Info.plist
+      properties:
+        <<: *common
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIStatusBarHidden: true
+        UIRequiresFullScreen: false
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocalNetworkUsageDescription: RomMCast connects to your RomM server and its game streams on your network.
+
+  RomMCast-tvOS:
+    type: application
+    platform: tvOS
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+      - path: Platforms/tvOS/AppIcon.xcassets
+    dependencies:
+      - package: SwiftDraw
+    info:
+      path: Platforms/tvOS/Info.plist
+      properties:
+        <<: *common
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        NSLocalNetworkUsageDescription: RomMCast connects to your RomM server and its game streams on your network.
