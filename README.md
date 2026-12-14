@@ -31,7 +31,7 @@
 > "RomM" and the RomM logo belong to the RomM project; RomMCast uses the name only to say what it connects to.
 > Its look, design tokens and platform artwork come from RomM ([AGPL-3.0](https://github.com/rommapp/romm/blob/master/LICENSE)). Thank you to everyone who builds RomM.
 
-I built this client specifically for the Apple TV's at my house, so I could play games with family, directly streaming from my RomM server. At the point of building this, there is no other client that supports the new RomM webstreaming functionality, so I built my own. I also had some issues with controller mapping on the web portal for RomM, so I built this app to handle the controller mapping by itself. I am in the RomM Discord if anyone has any questions.
+I built this client (With Claude!) specifically for the Apple TV's at my house, so I could play games with family, directly streaming from my RomM server. At the point of building this, there is no other client that supports the new RomM webstreaming functionality, so I built my own. I also had some issues with controller mapping on the web portal for RomM, so I built this app to handle the controller mapping by itself. I am in the RomM Discord if anyone has any questions.
 
 ## Features
 
