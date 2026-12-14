@@ -82,13 +82,59 @@ struct PlayerView: View {
                 .shadow(color: .black.opacity(0.7), radius: px(40), y: px(20))
                 .transition(.scale(scale: 0.96).combined(with: .opacity))
             }
+
+            if session.saving {
+                SavingOverlay(session: session)
+                    .transition(.opacity)
+            }
         }
+        .animation(RTheme.motionMed, value: session.saving)
         .animation(RTheme.motionMed, value: session.menuOpen)
         .animation(RTheme.motionMed, value: session.showingVideo)
         .exitCommand { session.menuOpen.toggle() }
         .persistentSystemOverlaysHiddenWhilePlaying()
         .focusable()
         .focusEffectDisabled()
+    }
+}
+
+/// Shown after Save and Exit while RomM saves the game, so a slow save doesn't look like a freeze.
+private struct SavingOverlay: View {
+    @EnvironmentObject var model: AppModel
+    @ObservedObject var session: PlayerSession
+    @State private var spin = false
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.7).ignoresSafeArea()
+            VStack(spacing: px(18)) {
+                ZStack {
+                    Circle().stroke(RTheme.borderStrong, lineWidth: px(4))
+                    Circle().trim(from: 0, to: 0.28)
+                        .stroke(RomMCastWordmark.neon, style: StrokeStyle(lineWidth: px(4), lineCap: .round))
+                        .rotationEffect(.degrees(spin ? 360 : 0))
+                        .animation(.linear(duration: 0.9).repeatForever(autoreverses: false), value: spin)
+                    Image(systemName: "square.and.arrow.down")
+                        .font(.system(size: px(20), weight: .semibold))
+                        .foregroundStyle(RTheme.fgMuted)
+                }
+                .frame(width: px(64), height: px(64))
+                VStack(spacing: px(6)) {
+                    Text("Saving…").font(.system(size: RTheme.fontXl, weight: .bold))
+                    Text("Saving your progress to RomM. This can take a few seconds.")
+                        .font(.system(size: RTheme.fontSm)).foregroundStyle(RTheme.fgMuted)
+                        .multilineTextAlignment(.center)
+                }
+            }
+            .padding(.horizontal, px(32)).padding(.vertical, px(28))
+            .frame(maxWidth: px(320))
+            .background(RoundedRectangle(cornerRadius: RTheme.radiusCard).fill(RTheme.panel))
+            .overlay(RoundedRectangle(cornerRadius: RTheme.radiusCard).strokeBorder(RTheme.borderStrong))
+            .shadow(color: .black.opacity(0.7), radius: px(40), y: px(20))
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Saving your game")
+        .onAppear { spin = true }
     }
 }
 

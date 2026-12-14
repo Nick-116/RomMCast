@@ -23,6 +23,8 @@ final class SelkiesConnection: NSObject, URLSessionWebSocketDelegate {
     var onClose: ((String) -> Void)?
     /// Called with the 0-based gamepad index once the server assigns this client a slot.
     var onGamepadSlots: (([Int]) -> Void)?
+    /// Force feedback from the game: Selkies gamepad index (0-based), strong and weak motor (0...1), duration in ms.
+    var onRumble: ((Int, Double, Double, Double) -> Void)?
 
     private let url: URL
     private let token: String
@@ -129,6 +131,13 @@ final class SelkiesConnection: NSObject, URLSessionWebSocketDelegate {
         if text.hasPrefix("MODE ") { return }
         if text.hasPrefix("{"), let obj = try? JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any] {
             let type = obj["type"] as? String ?? "?"
+            if type == "system", let action = (obj["data"] as? [String: Any])?["action"] as? String,
+               action.hasPrefix("rumble,") {
+                // rumble,<gamepad>,<strong>,<weak>,<duration ms>, as the Selkies web client reads it.
+                let v = action.split(separator: ",").dropFirst().map { Double($0) ?? 0 }
+                if v.count >= 4 { onRumble?(Int(v[0]), v[1], v[2], v[3]) }
+                return
+            }
             if type == "server_settings" {
                 startMediaIfNeeded()
                 // Selkies ignores START_AUDIO until it has sent server_settings (the web client waits too).

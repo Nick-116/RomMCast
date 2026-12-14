@@ -1,5 +1,6 @@
 import Foundation
 import GameController
+import CoreHaptics
 import os
 #if os(macOS)
 import IOKit.hid
@@ -37,7 +38,7 @@ final class GamepadInput {
     var menuOpen = false {
         didSet {
             guard menuOpen != oldValue else { return }
-            if menuOpen { releaseAll() } else { syncAfterMenu() }
+            if menuOpen { releaseAll(); rumbler.stopAll() } else { syncAfterMenu() }
         }
     }
 
@@ -51,6 +52,10 @@ final class GamepadInput {
     private struct Pad { var name: String; var state = PadState() }
     private var pads: [String: Pad] = [:]
     private var order: [String] = []
+    /// Controllers that can rumble, by id, and the one last used (which drives a single-slot stream).
+    private var gcControllers: [String: GCController] = [:]
+    private var activeID: String?
+    private let rumbler = Rumbler()
 
     /// Stream state.
     private var send: ((String) -> Void)?
@@ -105,8 +110,24 @@ final class GamepadInput {
         announced = []
     }
 
+    /// Plays the game's rumble on the controller driving that Selkies gamepad.
+    /// With one slot that's the controller used last; with several, the one assigned to the slot.
+    func rumble(slot: Int, strong: Double, weak: Double, ms: Double) {
+        guard send != nil, !menuOpen else { return }
+        let id: String?
+        if multiSlot {
+            id = order.first { slotFor($0) == slot }
+        } else {
+            guard slots.first == slot else { return }
+            id = activeID ?? order.last(where: { gcControllers[$0] != nil })
+        }
+        guard let id, let controller = gcControllers[id] else { return }
+        rumbler.play(controller, strong: strong, weak: weak, seconds: ms / 1000)
+    }
+
     /// Disconnects from the stream but keeps watching controllers.
     func detach() {
+        rumbler.stopAll()
         for slot in announced { send?("js,d,\(slot)") }
         announced = []
         send = nil
@@ -134,6 +155,7 @@ final class GamepadInput {
         guard let pad = controller.extendedGamepad else { return }
         let id = Self.id(of: controller)
         let name = controller.vendorName ?? controller.productCategory
+        gcControllers[id] = controller
         add(id, name: name)
         pad.valueChangedHandler = { [weak self] gp, _ in self?.update(id, Self.state(from: gp)) }
         update(id, Self.state(from: pad))
@@ -149,6 +171,8 @@ final class GamepadInput {
     }
 
     private func remove(_ id: String) {
+        if let c = gcControllers.removeValue(forKey: id) { rumbler.forget(c) }
+        if activeID == id { activeID = nil }
         guard let pad = pads.removeValue(forKey: id) else { return }
         log.notice("controller disconnected: \(pad.name, privacy: .public)")
         let slot = slotFor(id)
@@ -177,7 +201,10 @@ final class GamepadInput {
         guard state != previous else { return }
         pad.state = state
         pads[id] = pad
-        if controllerName != pad.name, state.buttons.contains(where: { $0 > 0.5 }) { controllerName = pad.name }
+        if state.buttons.contains(where: { $0 > 0.5 }) {
+            if controllerName != pad.name { controllerName = pad.name }
+            activeID = id
+        }
 
         watchMenuCombo(id, state, previous)
         if menuOpen {
@@ -488,3 +515,89 @@ final class HIDGamepads {
     }
 }
 #endif
+
+
+/// Plays dual-motor rumble on GameController haptics: the strong (low-frequency) motor on the left handle and the
+/// weak (high-frequency) motor on the right, like Xbox and PlayStation pads. Pads without handle motors get one
+/// combined effect. Controllers without haptics (most generic HID pads on the Mac) are skipped.
+private final class Rumbler {
+    private struct Motors { var strong: CHHapticEngine?; var weak: CHHapticEngine?; var both: CHHapticEngine? }
+    private var motors: [ObjectIdentifier: Motors] = [:]
+    private var players: [ObjectIdentifier: [CHHapticAdvancedPatternPlayer]] = [:]
+
+    func play(_ controller: GCController, strong: Double, weak: Double, seconds: Double) {
+        let key = ObjectIdentifier(controller)
+        stop(key)
+        let duration = min(max(seconds, 0), 5)
+        guard duration > 0, strong > 0.01 || weak > 0.01, let m = motors(for: controller) else { return }
+        var started: [CHHapticAdvancedPatternPlayer] = []
+        if let both = m.both {
+            if let p = Self.start(both, intensity: max(strong, weak), sharpness: weak > strong ? 0.7 : 0.2, duration: duration) {
+                started.append(p)
+            }
+        } else {
+            if strong > 0.01, let e = m.strong, let p = Self.start(e, intensity: strong, sharpness: 0.1, duration: duration) {
+                started.append(p)
+            }
+            if weak > 0.01, let e = m.weak, let p = Self.start(e, intensity: weak, sharpness: 0.8, duration: duration) {
+                started.append(p)
+            }
+        }
+        players[key] = started
+    }
+
+    func forget(_ controller: GCController) {
+        let key = ObjectIdentifier(controller)
+        stop(key)
+        if let m = motors.removeValue(forKey: key) { [m.strong, m.weak, m.both].forEach { $0?.stop() } }
+    }
+
+    func stopAll() { players.keys.forEach(stop) }
+
+    private func stop(_ key: ObjectIdentifier) {
+        players.removeValue(forKey: key)?.forEach { try? $0.stop(atTime: CHHapticTimeImmediate) }
+    }
+
+    private func motors(for controller: GCController) -> Motors? {
+        let key = ObjectIdentifier(controller)
+        if let m = motors[key] { return m }
+        guard let haptics = controller.haptics else { return nil }
+        var m = Motors()
+        let localities = haptics.supportedLocalities
+        if localities.contains(.leftHandle), localities.contains(.rightHandle) {
+            m.strong = Self.engine(haptics, .leftHandle)
+            m.weak = Self.engine(haptics, .rightHandle)
+        }
+        if m.strong == nil || m.weak == nil { m = Motors(both: Self.engine(haptics, .default)) }
+        guard m.both != nil || m.strong != nil else { return nil }
+        motors[key] = m
+        return m
+    }
+
+    private static func engine(_ haptics: GCDeviceHaptics, _ locality: GCHapticsLocality) -> CHHapticEngine? {
+        guard let engine = haptics.createEngine(withLocality: locality) else { return nil }
+        engine.playsHapticsOnly = true
+        engine.resetHandler = { [weak engine] in try? engine?.start() }
+        do { try engine.start() } catch {
+            log.error("haptics engine failed: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+        return engine
+    }
+
+    private static func start(_ engine: CHHapticEngine, intensity: Double, sharpness: Float,
+                              duration: Double) -> CHHapticAdvancedPatternPlayer? {
+        let event = CHHapticEvent(eventType: .hapticContinuous, parameters: [
+            CHHapticEventParameter(parameterID: .hapticIntensity, value: Float(min(max(intensity, 0), 1))),
+            CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
+        ], relativeTime: 0, duration: duration)
+        do {
+            let player = try engine.makeAdvancedPlayer(with: CHHapticPattern(events: [event], parameters: []))
+            try player.start(atTime: CHHapticTimeImmediate)
+            return player
+        } catch {
+            try? engine.start()   // stopped engines (e.g. after the app was in the background) restart for next time
+            return nil
+        }
+    }
+}

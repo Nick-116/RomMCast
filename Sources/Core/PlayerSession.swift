@@ -5,6 +5,8 @@ import Foundation
 final class PlayerSession: ObservableObject {
     @Published var status = "Starting…"
     @Published var showingVideo = false
+    /// True while Save and Exit waits for RomM to save and release the game.
+    @Published var saving = false
     /// The pause menu; while it's open the controller drives the menu, not the game.
     @Published var menuOpen = false { didSet { input.menuOpen = menuOpen; if menuOpen { menuSelection = 0 } } }
     /// 0 Resume, 1 Save and Exit.
@@ -110,6 +112,9 @@ final class PlayerSession: ObservableObject {
         conn.onGamepadSlots = { [weak self] slots in
             Task { @MainActor in self?.input.setSlots(slots) }
         }
+        conn.onRumble = { [weak self] pad, strong, weak, ms in
+            Task { @MainActor in self?.input.rumble(slot: pad, strong: strong, weak: weak, ms: ms) }
+        }
         input.attach { [weak conn] text in conn?.send(text) }
         conn.start()
     }
@@ -166,6 +171,8 @@ final class PlayerSession: ObservableObject {
         guard !ending else { return }
         ending = true
         status = "Saving and exiting…"
+        menuOpen = false
+        saving = release && launch != nil
         runTask?.cancel()
         heartbeatTask?.cancel()
         input.menuOpen = false
