@@ -19,8 +19,8 @@
     <a href="#install">Install</a> •
     <a href="#controllers">Controllers</a> •
     <a href="#build-from-source">Build</a> •
-    <a href="https://nick-116.github.io/RomMCast/privacy.html">Privacy</a> •
-    <a href="https://nick-116.github.io/RomMCast/support.html">Support</a>
+    <a href="https://nick-116.github.io/RommCast/privacy.html">Privacy</a> •
+    <a href="https://nick-116.github.io/RommCast/support.html">Support</a>
   </p>
 
   <img src="docs/img/mac-home.jpg" width="900" alt="RomMCast on the Mac">
@@ -96,12 +96,12 @@ The iPhone/iPad and Apple TV apps are the `RomMCast-iOS` and `RomMCast-tvOS` sch
 ## Privacy
 
 RomMCast collects nothing. It talks only to the RomM server you enter, keeps your sign-in token in the Keychain, and has
-no analytics, ads or tracking. Read the full [privacy policy](https://nick-116.github.io/RomMCast/privacy.html).
+no analytics, ads or tracking. Read the full [privacy policy](https://nick-116.github.io/RommCast/privacy.html).
 
 ## Support
 
-Found a bug or have an idea? [Open an issue](https://github.com/Nick-116/RomMCast/issues). The
-[support page](https://nick-116.github.io/RomMCast/support.html) covers common fixes.
+Found a bug or have an idea? [Open an issue](https://github.com/Nick-116/RommCast/issues). The
+[support page](https://nick-116.github.io/RommCast/support.html) covers common fixes.
 
 ## Credits
 
