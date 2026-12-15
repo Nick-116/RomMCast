@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/img/icon.png" width="160" alt="RomMCast icon">
 
-  <h1>RomMCast</h1>
+  <h1>RommCast</h1>
 
   <p><strong>A native client for <a href="https://github.com/rommapp/romm">RomM</a>, for Mac, iPhone, iPad and Apple TV.</strong><br>
   Browse your RomM library and stream your games with hardware video decoding and real game controller support.</p>
