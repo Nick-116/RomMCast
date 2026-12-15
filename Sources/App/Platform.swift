@@ -120,12 +120,14 @@ extension View {
         #endif
     }
 
-    /// On Apple TV, makes the whole view one focusable button that reports focus like hover; elsewhere does nothing.
-    @ViewBuilder func tvButton(focus: @escaping (Bool) -> Void, action: @escaping () -> Void) -> some View {
+    /// On Apple TV, makes the whole view one focusable button that reports focus like hover.
+    /// On Mac, iPhone and iPad, makes it a stop for controller browsing (see `PadNavigator`).
+    @ViewBuilder func tvButton(focus: @escaping (Bool) -> Void, play: (() -> Void)? = nil,
+                               action: @escaping () -> Void) -> some View {
         #if os(tvOS)
         Button(action: action) { self }.buttonStyle(FocusReportingStyle(onFocus: focus))
         #else
-        self
+        padItem(play: play, focus: focus, action: action)
         #endif
     }
 

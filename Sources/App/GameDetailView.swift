@@ -164,6 +164,8 @@ struct PlayButton: View {
         }
         .buttonStyle(PressScale(scale: 0.96))
         .hover { hovering = $0 }
+        // With a controller on Mac, iPhone and iPad, the highlight lands on Play when the page opens.
+        .padItem(preferred: true, glow: true, focus: { hovering = $0 }, action: action)
         #if os(tvOS)
         // On TV, land on Play when the page opens.
         .focused($focused)

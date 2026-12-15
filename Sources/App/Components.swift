@@ -209,6 +209,7 @@ private struct SegmentedTabs: View {
             }
             .buttonStyle(PressScale())
             .hover { hovering = $0 }
+            .padItem(glow: true, focus: { hovering = $0 }, action: action)
         }
     }
 }
@@ -451,7 +452,7 @@ struct GameCard: View {
         .tvButton(focus: { f in
             hovering = f
             model.hoverCard(model.coverURL(rom), f)
-        }, action: { model.open(.game(rom)) })
+        }, play: { model.play(rom) }, action: { model.open(.game(rom)) })
         .animation(.easeOut(duration: 0.18), value: hovering)
     }
 
@@ -647,7 +648,7 @@ struct RandomPickWidget: View {
                     }
                     .contentShape(Rectangle())
                     .tap { model.open(.game(rom)) }
-                    .tvButton(focus: { hoverName = $0 }, action: { model.open(.game(rom)) })
+                    .tvButton(focus: { hoverName = $0 }, play: { model.play(rom) }, action: { model.open(.game(rom)) })
                 }
             } else {
                 Spacer()
@@ -720,6 +721,7 @@ struct BackButton: View {
         }
         .buttonStyle(PressScale())
         .hover { hovering = $0 }
+        .padItem(glow: true, focus: { hovering = $0 }, action: { model.back() })
         .shortcut(.back)
     }
 }

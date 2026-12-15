@@ -58,8 +58,10 @@
 		9F0B7EC19FDA2407CA9442B0 /* SelkiesConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */; };
 		A6BCF6FA7E3112B9880ED8C1 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDA87334B6A6961209FB1C3 /* SignInView.swift */; };
 		A71E49C2EB49522B30C3498F /* SelkiesConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */; };
+		ABB26489D6F98161E921DC1E /* PadNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB8991E3E758C53416F0383 /* PadNavigator.swift */; };
 		B1B1A37487FB5313338720DD /* GameDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D15B79402C9218640D270E4F /* GameDetailView.swift */; };
 		B564D388716F4B5AE9F780A0 /* Migration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFDA3489E50A4890B19064C /* Migration.swift */; };
+		B5B762BFF44E474EBC55651F /* PadNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB8991E3E758C53416F0383 /* PadNavigator.swift */; };
 		BCF732D4CE91686956E65025 /* SelkiesConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */; };
 		BE95E232361D54B439058189 /* Flags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B0FE6CF1264C9AACFEEA96 /* Flags.swift */; };
 		C2A33362C224A0797CA957E4 /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */; };
@@ -75,6 +77,7 @@
 		EBED86A296D9BD28CE81B073 /* RomMCastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */; };
 		ED3697203B14BDDDE4B3CE46 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDA87334B6A6961209FB1C3 /* SignInView.swift */; };
 		EDC2595154F2AA35290F699F /* Migration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFDA3489E50A4890B19064C /* Migration.swift */; };
+		EFCFD8B009DAE83BE5F04218 /* PadNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB8991E3E758C53416F0383 /* PadNavigator.swift */; };
 		F56F8FE130364ADD51EF0A4B /* VideoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */; };
 		F765D74D828BAFB5F26D7BD1 /* PlayerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */; };
 		FCB9E04B6929A07823EDA180 /* VideoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */; };
@@ -101,6 +104,7 @@
 		6961729C0D6BB27E93387B8B /* RommClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RommClient.swift; sourceTree = "<group>"; };
 		8A63E815D8BC2627F08AE839 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		92759CF2A1E1B891F58529B6 /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = "<group>"; };
+		9AB8991E3E758C53416F0383 /* PadNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadNavigator.swift; sourceTree = "<group>"; };
 		B48F58F5A50A5CE4572D4255 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		B6172094486B221D11FBA958 /* TokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStore.swift; sourceTree = "<group>"; };
 		BCB47682122FEAC36AE2BFD5 /* gamecontrollerdb.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = gamecontrollerdb.txt; sourceTree = "<group>"; };
@@ -232,6 +236,7 @@
 				19B0FE6CF1264C9AACFEEA96 /* Flags.swift */,
 				D15B79402C9218640D270E4F /* GameDetailView.swift */,
 				41816A5EE319A833E2D27064 /* LibraryView.swift */,
+				9AB8991E3E758C53416F0383 /* PadNavigator.swift */,
 				238CA434B847FC19FF5F6709 /* Platform.swift */,
 				2678385B7985EF51B90F0B09 /* PlayerView.swift */,
 				06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */,
@@ -397,6 +402,7 @@
 				3E4D5EB25B4422CDC7735D06 /* GamepadInput.swift in Sources */,
 				D5C2F43A42A385EF110E7B06 /* LibraryView.swift in Sources */,
 				B564D388716F4B5AE9F780A0 /* Migration.swift in Sources */,
+				B5B762BFF44E474EBC55651F /* PadNavigator.swift in Sources */,
 				51DA8823F8744A1D60DB51FE /* Platform.swift in Sources */,
 				F765D74D828BAFB5F26D7BD1 /* PlayerSession.swift in Sources */,
 				5CFB624009B012FD98F8662A /* PlayerView.swift in Sources */,
@@ -424,6 +430,7 @@
 				3D6CB38B614BB21488575784 /* GamepadInput.swift in Sources */,
 				6A2682B09857EC58A77E6A72 /* LibraryView.swift in Sources */,
 				775E7BD1876ABC05E94D562F /* Migration.swift in Sources */,
+				ABB26489D6F98161E921DC1E /* PadNavigator.swift in Sources */,
 				67A41CF1D8770BE031ED2D54 /* Platform.swift in Sources */,
 				CF00614FEDEE36E0AF08AAB1 /* PlayerSession.swift in Sources */,
 				2AFCD84207CEE5BB9C55D7B6 /* PlayerView.swift in Sources */,
@@ -451,6 +458,7 @@
 				140D8FA2C12CF717F1326902 /* GamepadInput.swift in Sources */,
 				DAB1193267D78A3A258D45FC /* LibraryView.swift in Sources */,
 				EDC2595154F2AA35290F699F /* Migration.swift in Sources */,
+				EFCFD8B009DAE83BE5F04218 /* PadNavigator.swift in Sources */,
 				2FEDBB56CE8394F307151107 /* Platform.swift in Sources */,
 				4D8614DA3D334DF1373ADC6F /* PlayerSession.swift in Sources */,
 				09E84E1D9B3359B0A555D931 /* PlayerView.swift in Sources */,

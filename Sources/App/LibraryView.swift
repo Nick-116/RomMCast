@@ -9,8 +9,34 @@ struct LibraryView: View {
     var body: some View {
         GeometryReader { geo in
             let compact = !Platform.isMac && !Platform.isTV && (Platform.isPhone || geo.size.width < 960)
-            page(compact: compact).environment(\.compactNav, compact)
+            ScrollViewReader { proxy in
+                page(compact: compact).environment(\.compactNav, compact)
+                    .environment(\.padNavigator, Platform.isTV ? nil : model.pad)
+                    .onAppear { startPad(geo.frame(in: .global), proxy) }
+                    .onChange(of: geo.frame(in: .global)) { _, frame in model.pad.viewport = frame }
+                    .onDisappear { model.pad.stop() }
+                    #if os(iOS)
+                    // A tap hands control back to touch and hides the controller highlight.
+                    .simultaneousGesture(TapGesture().onEnded { model.pad.pointerUsed() })
+                    #endif
+            }
         }
+    }
+
+    private func startPad(_ frame: CGRect, _ proxy: ScrollViewProxy) {
+        let pad = model.pad
+        pad.viewport = frame
+        pad.topInset = RTheme.navHeight
+        pad.scrollTo = { id in withAnimation(RTheme.motionMed) { proxy.scrollTo(id, anchor: .center) } }
+        pad.back = { [weak model] in model?.back() }
+        pad.switchTab = { [weak model] step in
+            guard let model else { return }
+            let tabs = AppModel.Tab.allCases
+            let i = tabs.firstIndex(of: model.tab) ?? 0
+            model.path = []
+            model.tab = tabs[(i + step + tabs.count) % tabs.count]
+        }
+        pad.start()
     }
 
     private func page(compact: Bool) -> some View {

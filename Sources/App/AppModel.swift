@@ -54,6 +54,8 @@ final class AppModel: ObservableObject {
     @Published var controllerToast: String?
 
     let input = GamepadInput()
+    /// Controller browsing of the library on Mac, iPhone and iPad.
+    let pad = PadNavigator()
     private var toastTask: Task<Void, Never>?
     private(set) var client: RommClient?
     private var pairingTask: Task<Void, Never>?
@@ -69,6 +71,11 @@ final class AppModel: ObservableObject {
         input.onMenuInput = { [weak self] action in
             Task { @MainActor in self?.player?.handleMenu(action) }
         }
+        #if !os(tvOS)
+        input.onBrowseInput = { [weak self] now, before in
+            Task { @MainActor in self?.pad.handle(now, before) }
+        }
+        #endif
         input.start()
         if let url = URL(string: serverText), let token = TokenStore.load(server: url) {
             client = RommClient(baseURL: url, accessToken: token)

@@ -34,6 +34,9 @@ final class GamepadInput {
     var onControllerChange: ((String?) -> Void)?
     /// Called on the main thread for pause-menu input.
     var onMenuInput: ((MenuInput) -> Void)?
+    /// Called with (now, before) for every controller change while no game is streaming,
+    /// so the library can be browsed with a controller.
+    var onBrowseInput: ((PadState, PadState) -> Void)?
     /// True while the pause menu has the controllers. Opening it releases everything held in the game.
     var menuOpen = false {
         didSet {
@@ -211,7 +214,8 @@ final class GamepadInput {
             navigateMenu(state, previous)
             return
         }
-        guard send != nil, let slot = slotFor(id) else { return }
+        if send == nil { onBrowseInput?(state, previous); return }
+        guard let slot = slotFor(id) else { return }
         if !announced.contains(slot) { announce(slot, name: pad.name) }
         let last = lastSent[slot] ?? PadState()
         for i in 0..<state.buttons.count where state.buttons[i] != last.buttons[i] {
