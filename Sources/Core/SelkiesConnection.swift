@@ -94,6 +94,17 @@ final class SelkiesConnection: NSObject, URLSessionWebSocketDelegate {
 
     func requestKeyframe() { send("REQUEST_KEYFRAME") }
 
+    /// Reads `{role, slot}`. "slot" is 1-based: one number, or a list when this client may drive several players.
+    private func readSlots(_ json: Substring, event: String) {
+        guard let obj = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any] else { return }
+        var slots: [Int] = []
+        if let one = obj["slot"] as? Int { slots = [one] }
+        if let many = obj["slot"] as? [Int] { slots = many }
+        NSLog("selkies \(event): role=\(obj["role"] ?? "?") slots=\(slots)")
+        let zeroBased = slots.filter { $0 >= 1 }.map { $0 - 1 }
+        onGamepadSlots?(zeroBased.isEmpty ? [0] : zeroBased)
+    }
+
     // MARK: Receive
 
     private func receive() {
@@ -115,17 +126,13 @@ final class SelkiesConnection: NSObject, URLSessionWebSocketDelegate {
 
     private func handleText(_ text: String) {
         if text.hasPrefix("AUTH_SUCCESS,") {
-            let json = text.dropFirst("AUTH_SUCCESS,".count)
-            if let obj = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any] {
-                // "slot" is 1-based: one number, or a list when this client may drive several players.
-                var slots: [Int] = []
-                if let one = obj["slot"] as? Int { slots = [one] }
-                if let many = obj["slot"] as? [Int] { slots = many }
-                NSLog("selkies auth ok: role=\(obj["role"] ?? "?") slots=\(slots)")
-                let zeroBased = slots.filter { $0 >= 1 }.map { $0 - 1 }
-                onGamepadSlots?(zeroBased.isEmpty ? [0] : zeroBased)
-            }
+            readSlots(text.dropFirst("AUTH_SUCCESS,".count), event: "auth ok")
             startMediaIfNeeded()
+            return
+        }
+        // Sent when this client's gamepad slots change mid-session (e.g. after the room assigns more).
+        if text.hasPrefix("ROLE_UPDATE,") {
+            readSlots(text.dropFirst("ROLE_UPDATE,".count), event: "role update")
             return
         }
         if text.hasPrefix("MODE ") { return }

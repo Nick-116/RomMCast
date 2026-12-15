@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		059C5DB54C1078AC4E65FE81 /* ControllerDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F0020E84B082A73F826CED /* ControllerDB.swift */; };
+		09A44570A634F370ACB9959C /* RoomConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122AC9133E964D2F87366F29 /* RoomConnection.swift */; };
 		09E84E1D9B3359B0A555D931 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2678385B7985EF51B90F0B09 /* PlayerView.swift */; };
 		10C76FAA9A8BC1BE57E98D2F /* RomMCastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */; };
 		123D33CD8A64D4EF4D45DF61 /* RomMCastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */; };
@@ -25,6 +26,7 @@
 		303DA46DBFE6394C3473B559 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04D4D6C6B17A7C765A53606 /* AudioPlayer.swift */; };
 		3083F84A8FF6685001700E5C /* TokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6172094486B221D11FBA958 /* TokenStore.swift */; };
 		33D8410DF7706ECC78BF1CA2 /* ControllerDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F0020E84B082A73F826CED /* ControllerDB.swift */; };
+		34F7B247293F4CBDD016C633 /* RoomConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122AC9133E964D2F87366F29 /* RoomConnection.swift */; };
 		36CFFDD214865C1B04EC6B27 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A63E815D8BC2627F08AE839 /* Theme.swift */; };
 		38842317409C477188878952 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A63E815D8BC2627F08AE839 /* Theme.swift */; };
 		398BCF48A908BF7B4E341D19 /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92759CF2A1E1B891F58529B6 /* AppIcon.xcassets */; };
@@ -34,6 +36,7 @@
 		3FE05344D6C1B1C82A89D4F4 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D0BBB89F85A14E17057BD55 /* AppModel.swift */; };
 		44999A9F43C8E29410EBBA2B /* SwiftDraw in Frameworks */ = {isa = PBXBuildFile; productRef = 79F7C75D6D622FDB8C537556 /* SwiftDraw */; };
 		4607A75051607C30F5DECC8D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDEE858380481B0E93DD62AA /* Assets.xcassets */; };
+		49BA9BC0AFAA880BF92BBE0E /* RoomConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122AC9133E964D2F87366F29 /* RoomConnection.swift */; };
 		4C18D5E92007F1E4FD299DC5 /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3E68D154AF8D6D8B8FFE58CA /* AppIcon.xcassets */; };
 		4D8614DA3D334DF1373ADC6F /* PlayerSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */; };
 		4DE91A1B74CCAE2C8AA2E3A2 /* Flags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B0FE6CF1264C9AACFEEA96 /* Flags.swift */; };
@@ -85,6 +88,7 @@
 
 /* Begin PBXFileReference section */
 		06A36F40B4F0235DC39B13F5 /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
+		122AC9133E964D2F87366F29 /* RoomConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomConnection.swift; sourceTree = "<group>"; };
 		135A21652B7B2F81CE78A817 /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = "<group>"; };
 		19B0FE6CF1264C9AACFEEA96 /* Flags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flags.swift; sourceTree = "<group>"; };
 		1ED2B815D36CEFA39D8BBB93 /* RomMCastApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RomMCastApp.swift; sourceTree = "<group>"; };
@@ -182,6 +186,7 @@
 				4DFDA3489E50A4890B19064C /* Migration.swift */,
 				F6E1E7F867E0B15E0033EEFB /* PlayerSession.swift */,
 				6961729C0D6BB27E93387B8B /* RommClient.swift */,
+				122AC9133E964D2F87366F29 /* RoomConnection.swift */,
 				251458C8531D2D7796CF1AFA /* SelkiesConnection.swift */,
 				B6172094486B221D11FBA958 /* TokenStore.swift */,
 				E1C6021EA4D61DEDEE42B91D /* VideoRenderer.swift */,
@@ -409,6 +414,7 @@
 				C2A33362C224A0797CA957E4 /* RemoteImage.swift in Sources */,
 				EBED86A296D9BD28CE81B073 /* RomMCastApp.swift in Sources */,
 				8C0EE4129A4D5DC4D55BDC22 /* RommClient.swift in Sources */,
+				49BA9BC0AFAA880BF92BBE0E /* RoomConnection.swift in Sources */,
 				A71E49C2EB49522B30C3498F /* SelkiesConnection.swift in Sources */,
 				A6BCF6FA7E3112B9880ED8C1 /* SignInView.swift in Sources */,
 				36CFFDD214865C1B04EC6B27 /* Theme.swift in Sources */,
@@ -437,6 +443,7 @@
 				1607E68CBA49C93776C9B29D /* RemoteImage.swift in Sources */,
 				10C76FAA9A8BC1BE57E98D2F /* RomMCastApp.swift in Sources */,
 				4ED15D05E0F4B76A16A6FD80 /* RommClient.swift in Sources */,
+				09A44570A634F370ACB9959C /* RoomConnection.swift in Sources */,
 				BCF732D4CE91686956E65025 /* SelkiesConnection.swift in Sources */,
 				ED3697203B14BDDDE4B3CE46 /* SignInView.swift in Sources */,
 				38842317409C477188878952 /* Theme.swift in Sources */,
@@ -465,6 +472,7 @@
 				1B0241110CE2CF509914020D /* RemoteImage.swift in Sources */,
 				123D33CD8A64D4EF4D45DF61 /* RomMCastApp.swift in Sources */,
 				7D1B830177B8413B7C7D0412 /* RommClient.swift in Sources */,
+				34F7B247293F4CBDD016C633 /* RoomConnection.swift in Sources */,
 				9F0B7EC19FDA2407CA9442B0 /* SelkiesConnection.swift in Sources */,
 				157404BB36094AAD80713A4E /* SignInView.swift in Sources */,
 				797658D92569522F4A696ED3 /* Theme.swift in Sources */,

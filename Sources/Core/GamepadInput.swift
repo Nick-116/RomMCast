@@ -51,6 +51,8 @@ final class GamepadInput {
     }
     /// Every connected controller's name, in connection order.
     var controllerNames: [String] { order.compactMap { pads[$0]?.name } }
+    /// Called on the main thread with the number of connected controllers whenever it changes.
+    var onCountChange: ((Int) -> Void)?
 
     private struct Pad { var name: String; var state = PadState() }
     private var pads: [String: Pad] = [:]
@@ -171,6 +173,7 @@ final class GamepadInput {
         order.append(id)
         controllerName = name
         announceAll()
+        onCountChange?(order.count)
     }
 
     private func remove(_ id: String) {
@@ -187,6 +190,7 @@ final class GamepadInput {
         }
         controllerName = order.last.flatMap { pads[$0]?.name }
         if order.isEmpty { releaseAll() }
+        onCountChange?(order.count)
     }
 
     private var multiSlot: Bool { slots.count > 1 }

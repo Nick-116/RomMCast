@@ -19,6 +19,8 @@ final class PlayerSession: ObservableObject {
     private let client: RommClient
     private var launch: RommClient.LaunchingSession?
     private var connection: SelkiesConnection?
+    /// Asks the server for one player slot per connected controller.
+    private var room: RoomConnection?
     private var audio: AudioPlayer?
     private let input: GamepadInput
     private var heartbeatTask: Task<Void, Never>?
@@ -86,6 +88,7 @@ final class PlayerSession: ObservableObject {
             }
             startHeartbeat(launch)
             connect(conn)
+            joinRoom(host)
         } catch {
             finish(message: error.localizedDescription, release: launch != nil)
         }
@@ -117,6 +120,21 @@ final class PlayerSession: ObservableObject {
         }
         input.attach { [weak conn] text in conn?.send(text) }
         conn.start()
+    }
+
+    /// Each local controller gets its own player: take a gamepad slot per controller, up to four.
+    private func joinRoom(_ host: String) {
+        guard let room = RoomConnection.make(baseURL: client.baseURL, roomHost: host) else { return }
+        self.room = room
+        room.setControllerCount(input.controllerNames.count)
+        input.onCountChange = { [weak room] count in room?.setControllerCount(count) }
+        room.start()
+    }
+
+    private func leaveRoom() {
+        input.onCountChange = nil
+        room?.stop()
+        room = nil
     }
 
     private func startHeartbeat(_ launch: RommClient.LaunchingSession) {
@@ -162,6 +180,7 @@ final class PlayerSession: ObservableObject {
         heartbeatTask?.cancel()
         input.menuOpen = false
         input.detach()
+        leaveRoom()
         if let launch, (try? await client.saveAndExit(launch)) != nil { Self.remember(nil) }
         connection?.stop()
         audio?.stop()
@@ -177,6 +196,7 @@ final class PlayerSession: ObservableObject {
         heartbeatTask?.cancel()
         input.menuOpen = false
         input.detach()
+        leaveRoom()
         let launch = self.launch
         if !release { Self.remember(nil) }   // the server already ended it
         Task {
